@@ -1,160 +1,167 @@
-## List of helper methods
-<table>
-    <tr>
-        <th>Method</th>
-        <th>HTTP status code</th>
-        <th>Body</th>
-        <th>Additional headers</th>
-    </tr>
+# List of helper methods
 
-    <!-- Ok -->
-    <tr>
-        <td><code>JSendOk</code></td>
-        <td>200</td>
-        <td><pre>{"status" : "success", "data" : null}</pre></td>
-        <td> -- </td>
-    </tr>
+## 200 OK
+```csharp
+JSendOk()
+```
+```
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
 
-    <!-- Ok -->
-    <tr>
-        <td><code>JSendOk(content)</code></td>
-        <td>200</td>
-        <td>
-<pre>
-{
-    "status" : "success",
-    "data" : { "Title" : "" }
-}
-</pre>
-        </td>
-        <td> -- </td>
-    </tr>
-
-    <!-- Created -->
-    <tr>
-        <td><code>JSendCreated(location, content)</code></td>
-        <td>201</td>
-        <td>
-<pre>
-{
-    "status" : "success",
-    "data" : { "Title" : "" }
-}
-</pre>
-        </td>
-        <td>Location</td>
-    </tr>
-
-    <!-- Created -->
-    <tr>
-        <td><code>JSendCreatedAtRoute(routeName, routeValues, content)</code></td>
-        <td>201</td>
-        <td>
-<pre>
-{
-    "status" : "success",
-    "data" : { "Title" : "" }
-}
-</pre>
-        </td>
-        <td>Location</td>
-    </tr>
-
-    <!-- Redirect -->
-    <tr>
-        <td><code>JSendRedirect(location)</code></td>
-        <td>302</td>
-        <td><pre>{"status" : "success", "data" : null}</pre></td>
-        <td>Location</td>
-    </tr>
-
-    <!-- Redirect -->
-    <tr>
-        <td><code>JSendRedirectToRoute(location)</code></td>
-        <td>302</td>
-        <td><pre>{"status" : "success", "data" : null}</pre></td>
-        <td>Location</td>
-    </tr>
-
-    <!-- Bad Request-->
-    <tr>
-        <td><code>JSendBadRequest(reason)</code></td>
-        <td>400</td>
-        <td><pre>{"status" : "fail", "data" : "reason"}</pre></td>
-        <td> -- </td>
-    </tr>
-
-    <!-- Bad Request -->
-    <tr>
-        <td><code>JSendBadRequest(modelState)</code></td>
-        <td>400</td>
-        <td>
-<pre>
 {
     "status" : "fail",
-    "data" : { "article.Title" : ["error1", "error2"] }
+    "data" : null
 }
-</pre>
-        </td>
-        <td> -- </td>
-    </tr>
+```
 
-    <!-- Unauthorized -->
-    <tr>
-        <td><code>JSendUnauthorized(challenges)</code></td>
-        <td>401</td>
-        <td><pre>{"status" : "fail", "data" : "Authorization has been denied for this request."}</pre></td>
-        <td>WWW-Authenticate</td>
-    </tr>
+```csharp
+JSendOk(article)
+```
+```
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
 
-    <!-- Not Found -->
-    <tr>
-        <td><code>JSendNotFound</code></td>
-        <td>404</td>
-        <td><pre>{"status" : "fail", "data" : "The requested resource could not be found."}</pre></td>
-        <td> -- </td>
-    </tr>
+{
+    "status" : "fail",
+    "data" : {
+        "title" : ""
+    }
+}
+```
 
-    <!-- Not Found -->
-    <tr>
-        <td><code>JSendNotFound(reason)</code></td>
-        <td>404</td>
-        <td><pre>{"status" : "fail", "data" : "reason"}</pre></td>
-        <td> -- </td>
-    </tr>
+## 201 Created
+```csharp
+JSendCreated("http://localhost/articles/5", article)
+JSendCreatedAtRoute("GetArticle", new {id = 5}, article)
+```
+```
+HTTP/1.1 201 Created
+Content-Type: application/json; charset=utf-8
+Location: http://localhost/articles/5
 
-    <!-- Internal Server Error -->
-    <tr>
-        <td><code>JSendInternalServerError(message, errorCode, data)</code></td>
-        <td>500</td>
-        <td>
-<pre>
+{
+    "status" : "success",
+    "data" : {
+        "title" : ""
+    }
+}
+```
+
+## 302 Found
+```csharp
+JSendRedirect("http://localhost/articles/5")
+JSendRedirectToRoute("GetArticle", new {id = 5})
+```
+```
+HTTP/1.1 302 Found
+Content-Type: application/json; charset=utf-8
+Location: http://localhost/articles/5
+
+{
+    "status" : "success",
+    "data" : null
+}
+```
+
+## 400 Bad Request
+```csharp
+JSendBadRequest(reason)
+```
+```
+HTTP/1.1 400 Bad Request
+Content-Type: application/json; charset=utf-8
+
+{
+    "status" : "fail",
+    "data" : "reason"
+}
+```
+
+```csharp
+JSendBadRequest(ModelState)
+```
+```
+HTTP/1.1 400 Bad Request
+Content-Type: application/json; charset=utf-8
+
+{
+    "status" : "fail",
+    "data" : { 
+        "article.Title" : "The Title field is required."
+    }
+}
+```
+
+## 401 Unauthorized
+```csharp
+JSendUnauthorized(new AuthenticationHeaderValue("challenge-scheme"))
+```
+```
+HTTP/1.1 401 Unauthorized
+Content-Type: application/json; charset=utf-8
+WWW-Authenticate: challenge-scheme
+
+{
+    "status" : "fail",
+    "data" : "Authorization has been denied for this request."
+}
+```
+
+## 404 Not Found
+```csharp
+JSendNotFound()
+```
+```
+HTTP/1.1 404 Not Found
+Content-Type: application/json; charset=utf-8
+
+{
+    "status" : "fail",
+    "data" : "The requested resource could not be found."
+}
+```
+
+```csharp
+JSendNotFound(reason)
+```
+```
+HTTP/1.1 404 Not Found
+Content-Type: application/json; charset=utf-8
+
+{
+    "status" : "fail",
+    "data" : "reason"
+}
+```
+
+## 500 Internal Server Error
+```csharp
+JSendInternalServerError(string message, int? errorCode = null, object data = null)
+```
+```
+HTTP/1.1 500 Internal Server Error
+Content-Type: application/json; charset=utf-8
+
 {
     "status" : "error",
-    "message" : "Error message",
-    "code" : 123,
-    "data" : { ... }
+    "message" : "the server failed because of reasons",
+    "code": 92,
+    "data" : "placeholder for additional data"
 }
-</pre>
-        </td>
-        <td> -- </td>
-    </tr>
+```
 
-    <!-- Internal Server Error -->
-    <tr>
-        <td><code>JSendInternalServerError(exception, message, errorCode, data)</code></td>
-        <td>500</td>
-        <td>
-<pre>
+```csharp
+JSendInternalServerError(Exception ex, string message = null, int? errorCode = null, object data = null)
+```
+```
+HTTP/1.1 500 Internal Server Error
+Content-Type: application/json; charset=utf-8
+
 {
     "status" : "error",
-    "message" : "Exception message",
-    "code" : 123,
-    "data" : "Exception stack trace"
+    "message" : "custom message or exception message if none is provided",
+    "code": 92,
+    "data" : "additional data or exception's stack trace if none is provided"
 }
-</pre>
-        </td>
-        <td> -- </td>
-    </tr>
+```
 
-</table>
