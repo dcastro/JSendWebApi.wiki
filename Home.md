@@ -1,18 +1,12 @@
-Table of Contents
-=================
-
-  * [List of helper methods](#list-of-helper-methods)
-    * [200 OK](#200-ok)
-    * [201 Created](#201-created)
-    * [302 Found](#302-found)
-    * [400 Bad Request](#400-bad-request)
-    * [401 Unauthorized](#401-unauthorized)
-    * [404 Not Found](#404-not-found)
-    * [500 Internal Server Error](#500-internal-server-error)
-
-Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc)
-
 # List of helper methods
+
+  * [200 OK](#200-ok)
+  * [201 Created](#201-created)
+  * [302 Found](#302-found)
+  * [400 Bad Request](#400-bad-request)
+  * [401 Unauthorized](#401-unauthorized)
+  * [404 Not Found](#404-not-found)
+  * [500 Internal Server Error](#500-internal-server-error)
 
 ## 200 OK
 ```csharp
