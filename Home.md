@@ -17,7 +17,7 @@ HTTP/1.1 200 OK
 Content-Type: application/json; charset=utf-8
 
 {
-    "status" : "fail",
+    "status" : "success",
     "data" : null
 }
 ```
@@ -30,7 +30,7 @@ HTTP/1.1 200 OK
 Content-Type: application/json; charset=utf-8
 
 {
-    "status" : "fail",
+    "status" : "success",
     "data" : {
         "title" : ""
     }
