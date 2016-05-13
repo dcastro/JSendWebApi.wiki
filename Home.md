@@ -7,6 +7,7 @@
   * [401 Unauthorized](#401-unauthorized)
   * [404 Not Found](#404-not-found)
   * [500 Internal Server Error](#500-internal-server-error)
+  * [Misc](#misc)
 
 ## 200 OK
 ```csharp
@@ -172,4 +173,11 @@ Content-Type: application/json; charset=utf-8
     "data" : "additional data or exception's stack trace if none is provided"
 }
 ```
+
+## Misc
+
+* `JSend<TResponse>(HttpStatusCode, TResponse) where TResponse : IJSendResponse` - creates an arbitrary JSend response
+* `JSendSuccess(HttpStatusCode, object)` - creates an arbitrary "success" response
+* `JSendFail(HttpStatusCode, object)` - creates an arbitrary "fail" response
+* `JSendError(HttpStatusCode, string, int, object)` - creates an arbitrary "error" response
 
